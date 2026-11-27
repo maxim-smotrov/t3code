@@ -1095,6 +1095,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       ? null
       : {
           environmentId,
+          driver: selectedProviderEntry.driverKind,
           limits: selectedPlanLimits,
           title: planLimitsTitle(selectedProviderEntry, providerInstanceEntries),
         };
