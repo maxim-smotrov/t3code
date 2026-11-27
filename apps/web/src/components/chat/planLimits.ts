@@ -4,8 +4,15 @@
  * @module components/chat/planLimits
  */
 import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts";
-import type { ServerProviderUsageWindow, ServerProviderUsageLimits } from "@t3tools/contracts";
-import { remainingPercent } from "@t3tools/shared/usageLimits";
+import type {
+  ProviderDriverKind,
+  ServerProviderUsageWindow,
+  ServerProviderUsageLimits,
+} from "@t3tools/contracts";
+import {
+  antigravityUsageWindowAppliesToModel,
+  remainingPercent,
+} from "@t3tools/shared/usageLimits";
 
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { formatProviderDriverKindLabel } from "../../providerModels";
@@ -70,10 +77,13 @@ export function planLimitTrackColor(status: PlanLimitStatus): string {
 function planLimitAppliesToModel(
   window: ServerProviderUsageWindow,
   selectedModel: string | null | undefined,
+  driver: ProviderDriverKind | undefined,
 ): boolean {
-  if (window.modelIds === undefined) return true;
-  if (selectedModel === null || selectedModel === undefined) return false;
-  return window.modelIds.includes(selectedModel);
+  if (selectedModel === null || selectedModel === undefined) return window.modelIds === undefined;
+  return (
+    (window.modelIds === undefined || window.modelIds.includes(selectedModel)) &&
+    (driver !== "antigravity" || antigravityUsageWindowAppliesToModel(window.id, selectedModel))
+  );
 }
 
 function planLimitWindowOrder({ source }: PlanLimitDisplayWindow): number {
@@ -96,12 +106,13 @@ function planLimitWindowOrder({ source }: PlanLimitDisplayWindow): number {
 export function planLimitGauge(
   limits: ServerProviderUsageLimits,
   selectedModel?: string | null,
+  driver?: ProviderDriverKind,
 ): {
   readonly arc: PlanLimitDisplayWindow | null;
   readonly needle: PlanLimitDisplayWindow | null;
 } {
   const windows = planLimitDisplayWindows(limits)
-    .filter((window) => planLimitAppliesToModel(window.source, selectedModel))
+    .filter((window) => planLimitAppliesToModel(window.source, selectedModel, driver))
     .sort(
       (a, b) =>
         planLimitWindowOrder(a) - planLimitWindowOrder(b) ||
@@ -126,10 +137,12 @@ export function planLimitGauge(
 export function planLimitCountdownTarget(
   limits: ServerProviderUsageLimits,
   selectedModel: string | null | undefined,
+  driver?: ProviderDriverKind,
 ): number | null {
   const blockers = planLimitDisplayWindows(limits).filter(
     (window) =>
-      window.status === "exhausted" && planLimitAppliesToModel(window.source, selectedModel),
+      window.status === "exhausted" &&
+      planLimitAppliesToModel(window.source, selectedModel, driver),
   );
   if (blockers.length === 0) return null;
   const resets = blockers.map(({ source }) =>
