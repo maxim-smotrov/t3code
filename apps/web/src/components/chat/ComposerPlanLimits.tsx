@@ -1,5 +1,9 @@
 import { refreshUsageLimits } from "@t3tools/client-runtime/state/usage";
-import type { EnvironmentId, ServerProviderUsageLimits } from "@t3tools/contracts";
+import type {
+  EnvironmentId,
+  ProviderDriverKind,
+  ServerProviderUsageLimits,
+} from "@t3tools/contracts";
 import { useEffect, useState } from "react";
 
 import { serverEnvironment } from "../../state/server";
@@ -30,11 +34,13 @@ const IDLE_TICK_MS = 30_000;
  * next longer window on the arc. Both drain counterclockwise.
  */
 export function ComposerPlanLimits({
+  driver,
   environmentId,
   limits,
   model,
   title,
 }: {
+  readonly driver: ProviderDriverKind;
   readonly environmentId: EnvironmentId;
   readonly limits: ServerProviderUsageLimits;
   readonly model: string | null;
@@ -49,9 +55,9 @@ export function ComposerPlanLimits({
     ).finally(() => setRefreshing(false));
   };
 
-  const { arc, needle } = planLimitGauge(limits, model);
+  const { arc, needle } = planLimitGauge(limits, model, driver);
   const windows = planLimitDisplayWindows(limits);
-  const countdownTargetMs = planLimitCountdownTarget(limits, model);
+  const countdownTargetMs = planLimitCountdownTarget(limits, model, driver);
 
   const [nowMs, setNowMs] = useState(() => Date.now());
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a timer re-renders when the countdown label changes

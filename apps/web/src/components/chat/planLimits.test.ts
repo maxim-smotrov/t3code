@@ -242,6 +242,25 @@ describe("planLimitCountdownTarget", () => {
     expect(planLimitCountdownTarget(limits, null)).toBeNull();
   });
 
+  it("uses the Antigravity quota pool for the selected model", () => {
+    const driver = ProviderDriverKind.make("antigravity");
+    const limits = makeLimits([
+      { ...makeWindow("session", 75, 300, undefined, sessionReset), id: "gemini-5h" },
+      { ...makeWindow("weekly", 80, 10080, undefined, weeklyReset), id: "gemini-weekly" },
+      { ...makeWindow("session", 100, 300, undefined, sessionReset), id: "3p-5h" },
+    ]);
+    const gemini = planLimitGauge(limits, "gemini-4-carbon", driver);
+    expect(gemini.needle?.source.id).toBe("gemini-5h");
+    expect(gemini.arc?.source.id).toBe("gemini-weekly");
+    expect(planLimitCountdownTarget(limits, "gemini-4-carbon", driver)).toBeNull();
+    const claude = planLimitGauge(limits, "claude-opus-5-5", driver);
+    expect(claude.needle?.source.id).toBe("3p-5h");
+    expect(claude.arc).toBeNull();
+    expect(planLimitCountdownTarget(limits, "claude-opus-5-5", driver)).toBe(
+      Date.parse(sessionReset),
+    );
+  });
+
   it("ignores a spent cap of a model that is not selected", () => {
     const limits = makeLimits([
       makeWindow("weekly", 39, 10080, undefined, weeklyReset),

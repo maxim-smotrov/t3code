@@ -1,6 +1,7 @@
 import type {
   EnvironmentId,
   ModelSelection,
+  ProviderDriverKind,
   ProviderInstanceId,
   RuntimeMode,
   ServerProviderUsageLimits,
@@ -204,6 +205,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
   compact: boolean;
   canOperateThread: boolean;
   planLimits: {
+    readonly driver: ProviderDriverKind;
     readonly environmentId: EnvironmentId;
     readonly limits: ServerProviderUsageLimits;
     readonly title: PlanLimitsTitle;
@@ -245,6 +247,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
     <>
       {props.planLimits ? (
         <ComposerPlanLimits
+          driver={props.planLimits.driver}
           environmentId={props.planLimits.environmentId}
           limits={props.planLimits.limits}
           model={props.planLimitsModel}
