@@ -9355,6 +9355,19 @@
   "6c11f1262e9345cf": "Mostrar la pregunta y sus opciones",
   "8d81f55316b149aa": "Ocultar la pregunta y sus opciones",
   "2b5e43938bc6c7cf": "Descartar la pregunta sin responder",
+  "af27ad6991b980a9": ["Restante de ", ["window"]],
+  "222149e7e6962bd5": [["remaining"], " % restante, queda el ", ["timeLeft"], " % del período"],
+  "4a4e468183657c1e": [
+    "Límites de ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
   "22fd06b218d9da8a": "Enviando...",
   "90fb00d7799dd2a1": "Enviar",
   "41f80cd5e5ee9ff2": "Siguiente",
@@ -17406,6 +17419,9 @@
   "dfabc4c20ab78d41": "Ninguna licencia coincide con esa búsqueda.",
   "a6f0345697704afa": "Cargando avisos de código abierto…",
   "b52370a0dcac31a2": "Repetir la vista previa de la animación del panel",
+  "e3cc1ee736e57625": "Muestra el uso disponible en el cuadro de escritura. La aguja indica el período más corto y el arco, el siguiente más largo.",
+  "bace7d1a3408ba0f": "Restablecer el indicador de límites",
+  "e017c48d572c52ec": "Indicador de límites del plan",
   "1ecf552066a9867c": ["Enviar ", ["signal"]],
   "7048eb1a797cac72": [
     "Enviar ",
@@ -20679,6 +20695,7 @@
   "6aa85bf2d9d5f5e1": "enter intro comando ctrl multilínea prompt nueva línea cuadro mensaje compositor",
   "f4746c09bca05263": "cola redirigir turno en ejecución enviar comportamiento predeterminado cuadro mensaje compositor",
   "638e14382e89a758": "subagente chat lateral hilo vinculado clic panel derecho panel lateral vista principal comando ctrl clic central",
+  "835bf89ffb2dc1fa": "cuadro escritura uso cuota límite suscripción restante reinicio indicador",
   "dc537c6650e2c7b3": "instalado cli versiones más recientes disponibles codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "reanudar en ejecución activo interrumpido trabajo reiniciar máquina fallo actualización de escritorio automáticamente",
   "613eaeb9848690c9": "caffeinate reposo evitar mantener activo energía portátil tapa inhibir",
@@ -21510,6 +21527,8 @@
     ["timeLeft"],
     "% de la ventana"
   ],
+  "f6dd752e06214ca0": [["remaining"], " % restante · límite alcanzado"],
+  "215ba94e81ee20c7": [["remaining"], " % restante · advertencia"],
   "b7d2b3e87fd73e81": ["Queda un ", ["remaining"], "%"],
   "8916271b7399914a": ["Se restablece ", ["resetsAt"], " · ", ["resetsIn"]],
   "655e5ff47f47156c": ["Se restablece ", ["resetsAt"]],
@@ -21591,6 +21610,8 @@
   "40093c0b46900f0d": "Ruta de navegación de uso",
   "5adbe01453656c71": "Periodo de uso",
   "8751a5e7387b6e20": "Métrica de uso",
+  "934a58cb7e702922": ["Límites de ", ["provider"]],
+  "846510cb9c4d3c5c": "Actualizando límites",
   "5261e23d30fab800": "Actualizar límites",
   "956bbf714c7aa12a": "Actualizar uso",
   "d2da9b34a4ad54f6": "Conecta un entorno para ver los límites.",

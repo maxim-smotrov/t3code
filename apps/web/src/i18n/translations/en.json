@@ -9212,6 +9212,20 @@
   "6c11f1262e9345cf": "Show the question and its options",
   "8d81f55316b149aa": "Hide the question and its options",
   "2b5e43938bc6c7cf": "Dismiss question without answering",
+  "af27ad6991b980a9": [["window"], " remaining"],
+  "222149e7e6962bd5": [["remaining"], "% left, ", ["timeLeft"], "% of the window left"],
+  "4a4e468183657c1e": [
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    " ",
+    "limits"
+  ],
   "22fd06b218d9da8a": "Submitting...",
   "90fb00d7799dd2a1": "Submit",
   "41f80cd5e5ee9ff2": "Next",
@@ -17194,6 +17208,9 @@
   "dfabc4c20ab78d41": "No licenses match that search.",
   "a6f0345697704afa": "Loading open-source notices…",
   "b52370a0dcac31a2": "Replay panel animation preview",
+  "e3cc1ee736e57625": "Show a gauge in the composer that displays the remaining usage within your limits. The needle shows the shortest window, while the arc shows the next longer one.",
+  "bace7d1a3408ba0f": "Reset plan limits gauge to default",
+  "e017c48d572c52ec": "Plan limits gauge",
   "1ecf552066a9867c": ["Send ", ["signal"]],
   "7048eb1a797cac72": [
     "Send ",
@@ -20433,6 +20450,7 @@
   "6aa85bf2d9d5f5e1": "enter return command ctrl multiline prompt new line composer",
   "f4746c09bca05263": "queue steer running turn send default behavior composer",
   "638e14382e89a758": "subagent side chat linked thread click right panel side panel main view command ctrl middle click",
+  "835bf89ffb2dc1fa": "composer usage quota rate limit subscription remaining reset meter",
   "dc537c6650e2c7b3": "installed cli versions newer available codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "resume running active interrupted work restart reboot machine crash desktop update automatically",
   "613eaeb9848690c9": "caffeinate sleep prevent stay awake power laptop lid inhibit",
@@ -21237,6 +21255,8 @@
     "% of the window left"
   ],
   "6977df3fb154ad9c": [["remaining"], "% left · ", ["timeLeft"], "% of the window left"],
+  "f6dd752e06214ca0": [["remaining"], "% left · limit reached"],
+  "215ba94e81ee20c7": [["remaining"], "% left · warning"],
   "b7d2b3e87fd73e81": [["remaining"], "% left"],
   "8916271b7399914a": ["Resets ", ["resetsAt"], " · ", ["resetsIn"]],
   "655e5ff47f47156c": ["Resets ", ["resetsAt"]],
@@ -21318,6 +21338,8 @@
   "40093c0b46900f0d": "Usage breadcrumb",
   "5adbe01453656c71": "Usage period",
   "8751a5e7387b6e20": "Usage metric",
+  "934a58cb7e702922": [["provider"], " limits"],
+  "846510cb9c4d3c5c": "Refreshing limits",
   "5261e23d30fab800": "Refresh limits",
   "956bbf714c7aa12a": "Refresh usage",
   "d2da9b34a4ad54f6": "Connect an environment to see limits.",
