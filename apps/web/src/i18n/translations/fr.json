@@ -9416,6 +9416,19 @@
   "6c11f1262e9345cf": "Afficher la question et ses options",
   "8d81f55316b149aa": "Masquer la question et ses options",
   "2b5e43938bc6c7cf": "Ignorer la question sans répondre",
+  "af27ad6991b980a9": [["window"], " restant"],
+  "222149e7e6962bd5": [["remaining"], " % restant, encore ", ["timeLeft"], " % de la période"],
+  "4a4e468183657c1e": [
+    "Limites de ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
   "22fd06b218d9da8a": "Envoi...",
   "90fb00d7799dd2a1": "Envoyer",
   "41f80cd5e5ee9ff2": "Suivante",
@@ -17495,6 +17508,9 @@
   "dfabc4c20ab78d41": "Aucune licence ne correspond à cette recherche.",
   "a6f0345697704afa": "Chargement des mentions open source…",
   "b52370a0dcac31a2": "Rejouer l’aperçu de l’animation du panneau",
+  "e3cc1ee736e57625": "Affiche une jauge de l’utilisation restante dans la zone de saisie. L’aiguille représente la période la plus courte et l’arc la suivante.",
+  "bace7d1a3408ba0f": "Rétablir la jauge de limites par défaut",
+  "e017c48d572c52ec": "Jauge des limites du forfait",
   "1ecf552066a9867c": ["Envoyer ", ["signal"]],
   "7048eb1a797cac72": [
     "Envoyer ",
@@ -20803,6 +20819,7 @@
   "6aa85bf2d9d5f5e1": "entrée retour commande ctrl multiligne prompt nouvelle ligne zone de saisie",
   "f4746c09bca05263": "file d’attente réorienter tour en cours envoyer comportement par défaut zone de saisie",
   "638e14382e89a758": "sous-agent discussion annexe fil associé clic panneau droit panneau latéral vue principale commande ctrl clic du milieu",
+  "835bf89ffb2dc1fa": "saisie utilisation quota limite abonnement restant réinitialisation jauge",
   "dc537c6650e2c7b3": "installé cli versions plus récentes disponibles codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "reprendre en cours actif interrompu travail redémarrer redémarrage machine plantage mise à jour bureau automatiquement",
   "613eaeb9848690c9": "caffeinate veille empêcher rester éveillé alimentation portable capot inhiber",
@@ -21619,6 +21636,8 @@
     " % de la fenêtre restant"
   ],
   "6977df3fb154ad9c": [["remaining"], " % restant · ", ["timeLeft"], " % de la fenêtre restant"],
+  "f6dd752e06214ca0": [["remaining"], " % restant · limite atteinte"],
+  "215ba94e81ee20c7": [["remaining"], " % restant · avertissement"],
   "b7d2b3e87fd73e81": [["remaining"], " % restant"],
   "8916271b7399914a": ["Réinitialisation ", ["resetsAt"], " · ", ["resetsIn"]],
   "655e5ff47f47156c": ["Réinitialisation ", ["resetsAt"]],
@@ -21700,6 +21719,8 @@
   "40093c0b46900f0d": "Fil d’Ariane de l’utilisation",
   "5adbe01453656c71": "Période d’utilisation",
   "8751a5e7387b6e20": "Métrique d’utilisation",
+  "934a58cb7e702922": ["Limites de ", ["provider"]],
+  "846510cb9c4d3c5c": "Actualisation des limites",
   "5261e23d30fab800": "Actualiser les limites",
   "956bbf714c7aa12a": "Actualiser l’utilisation",
   "d2da9b34a4ad54f6": "Connectez un environnement pour voir les limites.",
