@@ -22114,5 +22114,26 @@
         "v": "v"
       }
     }
-  ]
+  ],
+  "934a58cb7e702922": ["Gränser för ", ["provider"]],
+  "846510cb9c4d3c5c": "Uppdaterar gränser",
+  "f6dd752e06214ca0": [["remaining"], " % kvar · gränsen nådd"],
+  "215ba94e81ee20c7": [["remaining"], " % kvar · varning"],
+  "af27ad6991b980a9": ["Kvar för ", ["window"]],
+  "222149e7e6962bd5": [["remaining"], " % kvar, ", ["timeLeft"], " % av perioden återstår"],
+  "4a4e468183657c1e": [
+    "Gränser för ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "e3cc1ee736e57625": "Visar en mätare i skrivfältet för hur mycket användning som återstår. Visaren visar den kortaste perioden och bågen nästa längre period.",
+  "bace7d1a3408ba0f": "Återställ gränsmätaren till standard",
+  "e017c48d572c52ec": "Mätare för plangränser",
+  "835bf89ffb2dc1fa": "skrivfält användning kvot gräns prenumeration kvar återställ mätare"
 }

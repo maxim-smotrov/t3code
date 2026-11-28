@@ -22264,5 +22264,26 @@
         "v": "v"
       }
     }
-  ]
+  ],
+  "934a58cb7e702922": ["Limites de ", ["provider"]],
+  "846510cb9c4d3c5c": "Atualizando limites",
+  "f6dd752e06214ca0": [["remaining"], "% restante · limite atingido"],
+  "215ba94e81ee20c7": [["remaining"], "% restante · aviso"],
+  "af27ad6991b980a9": ["Restante de ", ["window"]],
+  "222149e7e6962bd5": [["remaining"], "% restante, com ", ["timeLeft"], "% do período disponível"],
+  "4a4e468183657c1e": [
+    "Limites de ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "e3cc1ee736e57625": "Mostra no campo de mensagem um indicador do uso restante. O ponteiro mostra o período mais curto e o arco mostra o período seguinte.",
+  "bace7d1a3408ba0f": "Restaurar o indicador de limites para o padrão",
+  "e017c48d572c52ec": "Indicador de limites do plano",
+  "835bf89ffb2dc1fa": "mensagem uso cota limite assinatura restante redefinir indicador"
 }

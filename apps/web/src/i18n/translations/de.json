@@ -22318,5 +22318,26 @@
         "v": "v"
       }
     }
-  ]
+  ],
+  "934a58cb7e702922": [["provider"], "-Limits"],
+  "846510cb9c4d3c5c": "Limits werden aktualisiert",
+  "f6dd752e06214ca0": [["remaining"], " % übrig · Limit erreicht"],
+  "215ba94e81ee20c7": [["remaining"], " % übrig · Warnung"],
+  "af27ad6991b980a9": ["Verbleibend: ", ["window"]],
+  "222149e7e6962bd5": [["remaining"], " % übrig, noch ", ["timeLeft"], " % des Zeitfensters"],
+  "4a4e468183657c1e": [
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "-Limits"
+  ],
+  "e3cc1ee736e57625": "Zeigt im Eingabefeld die verbleibende Nutzung an. Der Zeiger steht für das kürzeste Zeitfenster, der Bogen für das nächstlängere.",
+  "bace7d1a3408ba0f": "Limitanzeige auf Standard zurücksetzen",
+  "e017c48d572c52ec": "Limitanzeige",
+  "835bf89ffb2dc1fa": "Eingabefeld Nutzung Kontingent Limit Abo verbleibend zurücksetzen Anzeige"
 }

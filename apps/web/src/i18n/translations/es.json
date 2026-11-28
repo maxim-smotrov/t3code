@@ -22250,5 +22250,26 @@
         "v": "v"
       }
     }
-  ]
+  ],
+  "934a58cb7e702922": ["Límites de ", ["provider"]],
+  "846510cb9c4d3c5c": "Actualizando límites",
+  "f6dd752e06214ca0": [["remaining"], " % restante · límite alcanzado"],
+  "215ba94e81ee20c7": [["remaining"], " % restante · advertencia"],
+  "af27ad6991b980a9": ["Restante de ", ["window"]],
+  "222149e7e6962bd5": [["remaining"], " % restante, queda el ", ["timeLeft"], " % del período"],
+  "4a4e468183657c1e": [
+    "Límites de ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "e3cc1ee736e57625": "Muestra el uso disponible en el cuadro de escritura. La aguja indica el período más corto y el arco, el siguiente más largo.",
+  "bace7d1a3408ba0f": "Restablecer el indicador de límites",
+  "e017c48d572c52ec": "Indicador de límites del plan",
+  "835bf89ffb2dc1fa": "cuadro escritura uso cuota límite suscripción restante reinicio indicador"
 }

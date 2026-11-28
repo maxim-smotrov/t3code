@@ -23858,5 +23858,26 @@
         "v": "v"
       }
     }
-  ]
+  ],
+  "934a58cb7e702922": ["Limity ", ["provider"]],
+  "846510cb9c4d3c5c": "Odświeżanie limitów",
+  "f6dd752e06214ca0": ["Pozostało ", ["remaining"], "% · limit osiągnięty"],
+  "215ba94e81ee20c7": ["Pozostało ", ["remaining"], "% · ostrzeżenie"],
+  "af27ad6991b980a9": ["Pozostało w okresie ", ["window"]],
+  "222149e7e6962bd5": ["Pozostało ", ["remaining"], "% limitu i ", ["timeLeft"], "% okresu"],
+  "4a4e468183657c1e": [
+    "Limity ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "e3cc1ee736e57625": "Pokazuje w polu wpisywania wskaźnik pozostałego limitu. Wskazówka oznacza najkrótszy okres, a łuk kolejny pod względem długości.",
+  "bace7d1a3408ba0f": "Przywróć domyślne ustawienie wskaźnika limitów",
+  "e017c48d572c52ec": "Wskaźnik limitów planu",
+  "835bf89ffb2dc1fa": "wpisywanie zużycie limit subskrypcja pozostało reset wskaźnik"
 }

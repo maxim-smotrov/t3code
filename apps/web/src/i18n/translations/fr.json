@@ -22359,5 +22359,26 @@
         "v": "v"
       }
     }
-  ]
+  ],
+  "934a58cb7e702922": ["Limites de ", ["provider"]],
+  "846510cb9c4d3c5c": "Actualisation des limites",
+  "f6dd752e06214ca0": [["remaining"], " % restant · limite atteinte"],
+  "215ba94e81ee20c7": [["remaining"], " % restant · avertissement"],
+  "af27ad6991b980a9": [["window"], " restant"],
+  "222149e7e6962bd5": [["remaining"], " % restant, encore ", ["timeLeft"], " % de la période"],
+  "4a4e468183657c1e": [
+    "Limites de ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "e3cc1ee736e57625": "Affiche une jauge de l’utilisation restante dans la zone de saisie. L’aiguille représente la période la plus courte et l’arc la suivante.",
+  "bace7d1a3408ba0f": "Rétablir la jauge de limites par défaut",
+  "e017c48d572c52ec": "Jauge des limites du forfait",
+  "835bf89ffb2dc1fa": "saisie utilisation quota limite abonnement restant réinitialisation jauge"
 }
