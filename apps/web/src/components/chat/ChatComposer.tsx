@@ -274,7 +274,7 @@ import {
   buildExpandedImagePreview,
   type ExpandedImagePreview,
 } from "./ExpandedImagePreview";
-import { hasRenderableLimits, planLimitsTitle } from "./planLimits";
+import { planLimitsForComposer, planLimitsTitle } from "./planLimits";
 import { cn, isMacPlatform, randomUUID } from "~/lib/utils";
 import {
   getComposerPromptLengthValidationMessage,
@@ -1228,11 +1228,14 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       ? undefined
       : clampManagedRuntimeMode(managedPolicy, compatibleRuntimeMode, compatibleRuntimeModes);
 
-  const selectedPlanLimits = selectedProviderEntry?.snapshot.usageLimits ?? null;
+  const selectedPlanLimits = planLimitsForComposer(
+    selectedProviderEntry?.snapshot.usageLimits ?? null,
+    selectedProviderEntry?.driverKind,
+  );
   const planLimits =
     !settings.planLimitsGaugeEnabled ||
     selectedProviderEntry === undefined ||
-    !hasRenderableLimits(selectedPlanLimits)
+    selectedPlanLimits === null
       ? null
       : {
           environmentId,
