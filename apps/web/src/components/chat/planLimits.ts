@@ -4,7 +4,11 @@
  * @module components/chat/planLimits
  */
 import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts";
-import type { ServerProviderUsageWindow, ServerProviderUsageLimits } from "@t3tools/contracts";
+import type {
+  ProviderDriverKind,
+  ServerProviderUsageWindow,
+  ServerProviderUsageLimits,
+} from "@t3tools/contracts";
 import { remainingPercent } from "@t3tools/shared/usageLimits";
 
 import type { ProviderInstanceEntry } from "../../providerInstances";
@@ -138,11 +142,17 @@ export function planLimitCountdownTarget(
   return resets.every(Number.isFinite) ? Math.max(...resets) : null;
 }
 
-/** Whether limits are available for rendering. */
-export function hasRenderableLimits(
+/** Omits Antigravity's Claude/GPT quota pool from the composer. */
+export function planLimitsForComposer(
   limits: ServerProviderUsageLimits | null,
-): limits is ServerProviderUsageLimits {
-  return limits !== null && limits.windows.length > 0;
+  driver: ProviderDriverKind | undefined,
+): ServerProviderUsageLimits | null {
+  if (limits === null || limits.windows.length === 0) return null;
+  if (driver !== "antigravity") return limits;
+
+  const windows = limits.windows.filter((window) => !window.id.startsWith("3p-"));
+  if (windows.length === 0) return null;
+  return windows.length === limits.windows.length ? limits : { ...limits, windows };
 }
 
 export type PlanLimitsTitle =

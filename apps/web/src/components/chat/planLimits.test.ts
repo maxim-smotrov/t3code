@@ -9,6 +9,7 @@ import {
   planLimitDisplayWindows,
   planLimitCountdownTarget,
   planLimitGauge,
+  planLimitsForComposer,
   planLimitsTitle,
 } from "./planLimits";
 
@@ -82,6 +83,19 @@ describe("buildPlanLimitDisplayWindows", () => {
       "Weekly · Sonnet",
     ]);
     expect(new Set(windows.map((window) => window.key)).size).toBe(4);
+  });
+});
+
+describe("planLimitsForComposer", () => {
+  it("omits Antigravity's Claude and GPT quota buckets", () => {
+    const gemini = { ...makeWindow("session", 20, 300), id: "gemini-5h" };
+    const thirdParty = { ...makeWindow("session", 100, 300), id: "3p-5h" };
+    const limits = makeLimits([gemini, thirdParty]);
+    const antigravity = ProviderDriverKind.make("antigravity");
+
+    expect(planLimitsForComposer(limits, antigravity)?.windows).toEqual([gemini]);
+    expect(planLimitsForComposer(makeLimits([thirdParty]), antigravity)).toBeNull();
+    expect(planLimitsForComposer(limits, ProviderDriverKind.make("claudeAgent"))).toBe(limits);
   });
 });
 
