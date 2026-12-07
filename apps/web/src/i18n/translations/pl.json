@@ -10594,6 +10594,19 @@
   "6c11f1262e9345cf": "Pokaż pytanie i jego opcje",
   "8d81f55316b149aa": "Ukryj pytanie i jego opcje",
   "2b5e43938bc6c7cf": "Zamknij pytanie bez udzielania odpowiedzi",
+  "af27ad6991b980a9": ["Pozostało w okresie ", ["window"]],
+  "222149e7e6962bd5": ["Pozostało ", ["remaining"], "% limitu i ", ["timeLeft"], "% okresu"],
+  "4a4e468183657c1e": [
+    "Limity ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
   "22fd06b218d9da8a": "Przesyłanie...",
   "90fb00d7799dd2a1": "Prześlij",
   "41f80cd5e5ee9ff2": "Dalej",
@@ -19232,6 +19245,9 @@
   "dfabc4c20ab78d41": "Żadna licencja nie pasuje do tego wyszukiwania.",
   "a6f0345697704afa": "Wczytywanie uwag open source…",
   "b52370a0dcac31a2": "Podgląd animacji panelu powtórek",
+  "e3cc1ee736e57625": "Pokazuje w polu wpisywania wskaźnik pozostałego limitu. Wskazówka oznacza najkrótszy okres, a łuk kolejny pod względem długości.",
+  "bace7d1a3408ba0f": "Przywróć domyślne ustawienie wskaźnika limitów",
+  "e017c48d572c52ec": "Wskaźnik limitów planu",
   "1ecf552066a9867c": ["Wyślij ", ["signal"]],
   "7048eb1a797cac72": [
     "Wyślij ",
@@ -22690,6 +22706,7 @@
   "6aa85bf2d9d5f5e1": "enter return komenda ctrl wielolinijkowy prompt nowa linia composer",
   "f4746c09bca05263": "kolejka steruj uruchomione tura wyślij domyślne zachowanie composer",
   "638e14382e89a758": "podagent czat boczny powiązany wątek kliknięcie prawy panel panel boczny widok główny komenda ctrl środkowe kliknięcie",
+  "835bf89ffb2dc1fa": "wpisywanie zużycie limit subskrypcja pozostało reset wskaźnik",
   "dc537c6650e2c7b3": "zainstalowane wersje cli nowsza dostępna codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "wznów uruchomione aktywne przerwane praca restart ponowne uruchomienie maszyna awaria pulpit aktualizacja automatycznie",
   "613eaeb9848690c9": "caffeinate uśpienie zapobiegaj nie usypiaj zasilanie laptop pokrywa blokuj",
@@ -23683,6 +23700,8 @@
     "%"
   ],
   "6977df3fb154ad9c": ["Zostało ", ["remaining"], "% · okna zostało ", ["timeLeft"], "%"],
+  "f6dd752e06214ca0": ["Pozostało ", ["remaining"], "% · limit osiągnięty"],
+  "215ba94e81ee20c7": ["Pozostało ", ["remaining"], "% · ostrzeżenie"],
   "b7d2b3e87fd73e81": ["Zostało ", ["remaining"], "%"],
   "8916271b7399914a": ["Resetuje się ", ["resetsAt"], " · ", ["resetsIn"]],
   "655e5ff47f47156c": ["Resetuje się ", ["resetsAt"]],
@@ -23755,6 +23774,8 @@
   "40093c0b46900f0d": "Okruszek użycia",
   "5adbe01453656c71": "Okres użycia",
   "8751a5e7387b6e20": "Metryka użycia",
+  "934a58cb7e702922": ["Limity ", ["provider"]],
+  "846510cb9c4d3c5c": "Odświeżanie limitów",
   "5261e23d30fab800": "Odśwież limity",
   "956bbf714c7aa12a": "Odśwież użycie",
   "d2da9b34a4ad54f6": "Połącz środowisko, aby zobaczyć limity.",

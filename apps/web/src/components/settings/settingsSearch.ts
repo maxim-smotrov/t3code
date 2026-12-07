@@ -949,6 +949,12 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "plan-limits-gauge",
+    title: msg("Plan limits gauge"),
+    to: "/settings/chat",
+    searchTerms: [msg("composer usage quota rate limit subscription remaining reset meter")],
+  },
+  {
     id: "provider-update-checks",
     title: msg("Provider update checks"),
     to: "/settings/maintenance",

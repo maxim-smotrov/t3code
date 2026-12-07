@@ -1,6 +1,7 @@
 import type { SDKControlGetUsageResponse, SDKRateLimitInfo } from "@anthropic-ai/claude-agent-sdk";
 import type {
   ProviderUsageLimitsUpdate,
+  ServerProviderModel,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
 } from "@t3tools/contracts";
@@ -26,7 +27,7 @@ const WINDOWS: Readonly<
   seven_day: { kind: "weekly", label: "Weekly", windowDurationMins: WEEK_MINS },
 };
 
-/** Reuse probed display names for streamed bucket types so mid-turn updates target the same row. */
+/** Reuse probed buckets for streamed bucket types so mid-turn updates target the same row. */
 const OVERAGE_INCLUDED_EVENT_TYPE = "seven_day_overage_included";
 
 // The SDK does not yet type the spend budget returned by `get_usage`.
@@ -39,13 +40,20 @@ const decodeSpendBudget = Schema.decodeUnknownOption(
   Schema.Struct({ enabled: Schema.Boolean, used: SpendMoney, limit: SpendMoney }),
 );
 
+export interface ClaudeScopedBucket {
+  readonly displayName: string;
+  readonly modelIds: ReadonlyArray<string>;
+}
+
 export interface ClaudeScopedLimitNames {
-  readonly overageIncluded: string | undefined;
+  readonly overageIncluded: ClaudeScopedBucket | undefined;
 }
 
 export const makeClaudeScopedLimitNames = Ref.make<ClaudeScopedLimitNames>({
   overageIncluded: undefined,
 });
+
+type ClaudeModelName = Pick<ServerProviderModel, "slug" | "name">;
 
 const SCOPED_WINDOW_PREFIX = "seven_day_";
 const scopeToken = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
@@ -63,15 +71,39 @@ export function windowLimitsModel(
   return model !== null && scopeToken(model).includes(window.id.slice(SCOPED_WINDOW_PREFIX.length));
 }
 
-function scopedWindow(
+function nameTokens(name: string): ReadonlyArray<string> {
+  return name
+    .toLowerCase()
+    .split(/[^a-z0-9.]+/)
+    .filter((token) => token.length > 0);
+}
+
+function bucketModelIds(
   displayName: string,
+  models: ReadonlyArray<ClaudeModelName>,
+): ReadonlyArray<string> {
+  const label = nameTokens(displayName);
+  if (label.length === 0) return [];
+  return models
+    .filter((model) => {
+      const tokens = nameTokens(model.name);
+      return tokens.some((_, start) =>
+        label.every((token, offset) => tokens[start + offset] === token),
+      );
+    })
+    .map((model) => model.slug);
+}
+
+function scopedWindow(
+  bucket: ClaudeScopedBucket,
   usedPercent: number,
   resetsAt: string | undefined,
 ): ServerProviderUsageWindow {
   return {
-    id: scopedWindowId(displayName),
+    id: scopedWindowId(bucket.displayName),
     kind: "weekly",
-    label: `Weekly · ${displayName}`,
+    label: `Weekly · ${bucket.displayName}`,
+    modelIds: bucket.modelIds,
     windowDurationMins: WEEK_MINS,
     usedPercent: clampPercent(usedPercent),
     ...(resetsAt ? { resetsAt } : {}),
@@ -163,30 +195,53 @@ function makeWindow(
   };
 }
 
+// The CLI streams every window here, but the SDK does not type it; the typed
+// top-level `utilization` only appears past the warning threshold.
+const decodeUnifiedWindows = Schema.decodeUnknownOption(
+  Schema.Record(
+    Schema.String,
+    Schema.Struct({ utilization: Schema.Finite, resetsAt: Schema.optionalKey(Schema.Finite) }),
+  ),
+);
+
+function streamedWindow(
+  type: string,
+  entry: { readonly utilization: number; readonly resetsAt?: number | undefined },
+  names: ClaudeScopedLimitNames,
+): ServerProviderUsageWindow | undefined {
+  const usedPercent = entry.utilization * 100;
+  const resetsAt = isoFromEpochSeconds(entry.resetsAt);
+  if (type in WINDOWS) {
+    return makeWindow(type, usedPercent, resetsAt);
+  }
+  if (type === OVERAGE_INCLUDED_EVENT_TYPE && names.overageIncluded) {
+    return scopedWindow(names.overageIncluded, usedPercent, resetsAt);
+  }
+  return undefined;
+}
+
 /** Stream utilization is 0-1. Drop unnamed overage buckets until probed to avoid unreconcilable rows. */
 export function claudeRateLimitEventToUpdate(
   info: SDKRateLimitInfo,
   names: ClaudeScopedLimitNames,
 ): ProviderUsageLimitsUpdate | undefined {
-  const type: string | undefined = info.rateLimitType;
-  if (!type || typeof info.utilization !== "number") {
-    return undefined;
-  }
-  const usedPercent = info.utilization * 100;
-  const resetsAt = isoFromEpochSeconds(info.resetsAt);
-  if (type in WINDOWS) {
-    return { windows: [makeWindow(type, usedPercent, resetsAt)] };
-  }
-  if (type === OVERAGE_INCLUDED_EVENT_TYPE && names.overageIncluded) {
-    return { windows: [scopedWindow(names.overageIncluded, usedPercent, resetsAt)] };
-  }
-  return undefined;
+  const unified = decodeUnifiedWindows(
+    (info as { readonly unifiedWindows?: unknown }).unifiedWindows,
+  );
+  const entries = Option.isSome(unified)
+    ? Object.entries(unified.value)
+    : info.rateLimitType && typeof info.utilization === "number"
+      ? [[info.rateLimitType, { utilization: info.utilization, resetsAt: info.resetsAt }] as const]
+      : [];
+  const windows = entries.flatMap(([type, entry]) => streamedWindow(type, entry, names) ?? []);
+  return windows.length === 0 ? undefined : { windows };
 }
 
 /** get_usage percentages are already 0-100. */
 export function claudeUsageResponseToLimits(input: {
   readonly response: Pick<SDKControlGetUsageResponse, "rate_limits_available" | "rate_limits">;
   readonly checkedAt: string;
+  readonly models: ReadonlyArray<ClaudeModelName>;
 }): { readonly limits: ServerProviderUsageLimits; readonly names: ClaudeScopedLimitNames } {
   const { response, checkedAt } = input;
   if (!response.rate_limits_available || !response.rate_limits) {
@@ -205,13 +260,15 @@ export function claudeUsageResponseToLimits(input: {
     windows.push(makeWindow(id, window.utilization, isoFromString(window.resets_at)));
   }
   // The CLI's overage allowlist currently has one model; events refer to its first entry.
-  let overageIncluded: string | undefined;
+  let overageIncluded: ClaudeScopedBucket | undefined;
   for (const entry of readModelScoped(response.rate_limits)) {
     if (typeof entry.utilization !== "number") continue;
-    windows.push(
-      scopedWindow(entry.display_name, entry.utilization, isoFromString(entry.resets_at)),
-    );
-    overageIncluded ??= entry.display_name;
+    const bucket = {
+      displayName: entry.display_name,
+      modelIds: bucketModelIds(entry.display_name, input.models),
+    };
+    windows.push(scopedWindow(bucket, entry.utilization, isoFromString(entry.resets_at)));
+    overageIncluded ??= bucket;
   }
   const spendPercent = readSpendPercent(response.rate_limits);
   const extra = response.rate_limits.extra_usage;
