@@ -9711,6 +9711,19 @@
   "6c11f1262e9345cf": "Frage und Optionen anzeigen",
   "8d81f55316b149aa": "Frage und Optionen ausblenden",
   "2b5e43938bc6c7cf": "Frage ohne Antwort schließen",
+  "af27ad6991b980a9": ["Verbleibend: ", ["window"]],
+  "222149e7e6962bd5": [["remaining"], " % übrig, noch ", ["timeLeft"], " % des Zeitfensters"],
+  "4a4e468183657c1e": [
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "-Limits"
+  ],
   "22fd06b218d9da8a": "Wird gesendet...",
   "90fb00d7799dd2a1": "Senden",
   "41f80cd5e5ee9ff2": "Weiter",
@@ -17854,6 +17867,9 @@
   "dfabc4c20ab78d41": "Keine Lizenzen entsprechen dieser Suche.",
   "a6f0345697704afa": "Open-Source-Hinweise werden geladen…",
   "b52370a0dcac31a2": "Vorschau der Panel-Animation erneut abspielen",
+  "e3cc1ee736e57625": "Zeigt im Eingabefeld die verbleibende Nutzung an. Der Zeiger steht für das kürzeste Zeitfenster, der Bogen für das nächstlängere.",
+  "bace7d1a3408ba0f": "Limitanzeige auf Standard zurücksetzen",
+  "e017c48d572c52ec": "Limitanzeige",
   "1ecf552066a9867c": [["signal"], " senden"],
   "7048eb1a797cac72": [
     {
@@ -21189,6 +21205,7 @@
   "6aa85bf2d9d5f5e1": "enter return befehl strg ctrl mehrzeilig prompt neue zeile eingabefeld",
   "f4746c09bca05263": "warteschlange einreihen umlenken laufende runde senden standardverhalten eingabefeld",
   "638e14382e89a758": "subagent nebenchat verknüpfter thread klick rechte leiste seitenleiste hauptansicht befehl strg mittelklick",
+  "835bf89ffb2dc1fa": "Eingabefeld Nutzung Kontingent Limit Abo verbleibend zurücksetzen Anzeige",
   "dc537c6650e2c7b3": "installierte cli versionen neuer verfügbar codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "fortsetzen laufende aktive unterbrochene arbeit neustart rechner absturz desktop update automatisch",
   "613eaeb9848690c9": "caffeinate ruhezustand verhindern wach bleiben energie laptop deckel inhibit",
@@ -22037,6 +22054,8 @@
     " % des Zeitfensters übrig"
   ],
   "6977df3fb154ad9c": [["remaining"], " % übrig · ", ["timeLeft"], " % des Zeitfensters übrig"],
+  "f6dd752e06214ca0": [["remaining"], " % übrig · Limit erreicht"],
+  "215ba94e81ee20c7": [["remaining"], " % übrig · Warnung"],
   "b7d2b3e87fd73e81": [["remaining"], " % übrig"],
   "8916271b7399914a": ["Zurückgesetzt ", ["resetsAt"], " · ", ["resetsIn"]],
   "655e5ff47f47156c": ["Zurückgesetzt ", ["resetsAt"]],
@@ -22118,6 +22137,8 @@
   "40093c0b46900f0d": "Navigationspfad der Nutzung",
   "5adbe01453656c71": "Nutzungszeitraum",
   "8751a5e7387b6e20": "Nutzungsmetrik",
+  "934a58cb7e702922": [["provider"], "-Limits"],
+  "846510cb9c4d3c5c": "Limits werden aktualisiert",
   "5261e23d30fab800": "Limits aktualisieren",
   "956bbf714c7aa12a": "Nutzung aktualisieren",
   "d2da9b34a4ad54f6": "Verbinde eine Umgebung, um Limits zu sehen.",

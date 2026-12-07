@@ -4,12 +4,20 @@ import { claudeRateLimitEventToUpdate, claudeUsageResponseToLimits } from "./cla
 
 const checkedAt = "2026-07-18T10:00:00.000Z";
 const noNames = { overageIncluded: undefined } as const;
+const models = [
+  { slug: "claude-fable-5-1", name: "Claude Fable 5.1" },
+  { slug: "claude-fable-5", name: "Claude Fable 5" },
+  { slug: "claude-opus-5", name: "Claude Opus 5" },
+];
+const fableIds = ["claude-fable-5-1", "claude-fable-5"];
+const fable = { displayName: "Fable", modelIds: fableIds };
 
 describe("claudeUsageResponseToLimits", () => {
   it("maps the session, weekly, and model-scoped weekly windows", () => {
     expect(
       claudeUsageResponseToLimits({
         checkedAt,
+        models,
         response: {
           rate_limits_available: true,
           rate_limits: {
@@ -32,7 +40,7 @@ describe("claudeUsageResponseToLimits", () => {
         },
       }),
     ).toEqual({
-      names: { overageIncluded: "Fable" },
+      names: { overageIncluded: fable },
       limits: {
         checkedAt,
         windows: [
@@ -56,6 +64,7 @@ describe("claudeUsageResponseToLimits", () => {
             id: "seven_day_fable",
             kind: "weekly",
             label: "Weekly · Fable",
+            modelIds: fableIds,
             usedPercent: 73,
             windowDurationMins: 10080,
             resetsAt: "2026-07-24T08:59:00.000Z",
@@ -94,12 +103,12 @@ describe("claudeUsageResponseToLimits", () => {
   };
 
   it("maps the captured Enterprise budget precisely, preferring spend beside rolling windows", () => {
-    expect(claudeUsageResponseToLimits({ checkedAt, response: enterpriseResponse }).limits).toEqual(
-      {
-        checkedAt,
-        windows: [monthlyWindow],
-      },
-    );
+    expect(
+      claudeUsageResponseToLimits({ checkedAt, models, response: enterpriseResponse }).limits,
+    ).toEqual({
+      checkedAt,
+      windows: [monthlyWindow],
+    });
     const response = {
       ...enterpriseResponse,
       rate_limits: {
@@ -112,7 +121,7 @@ describe("claudeUsageResponseToLimits", () => {
         },
       },
     };
-    expect(claudeUsageResponseToLimits({ checkedAt, response }).limits.windows).toEqual([
+    expect(claudeUsageResponseToLimits({ checkedAt, models, response }).limits.windows).toEqual([
       {
         id: "five_hour",
         kind: "session",
@@ -150,4 +159,42 @@ describe("claudeRateLimitEventToUpdate", () => {
       ],
     });
   });
+
+  it.each([
+    { displayName: "Fable 5", id: "seven_day_fable_5", modelIds: ["claude-fable-5"] },
+    { displayName: "New Model", id: "seven_day_new_model", modelIds: [] },
+    { displayName: "フェイブル", id: "seven_day__", modelIds: [] },
+  ])(
+    "limits the $displayName bucket to the models it names and keeps its streamed identity",
+    ({ displayName, id, modelIds }) => {
+      const probe = claudeUsageResponseToLimits({
+        checkedAt,
+        models,
+        response: {
+          rate_limits_available: true,
+          rate_limits: {
+            model_scoped: [{ display_name: displayName, utilization: 60, resets_at: null }],
+          },
+        },
+      });
+      const window = probe.limits.windows[0];
+      expect(window).toEqual({
+        id,
+        kind: "weekly",
+        label: `Weekly · ${displayName}`,
+        usedPercent: 60,
+        windowDurationMins: 10080,
+        modelIds,
+      });
+      const update = claudeRateLimitEventToUpdate(
+        {
+          status: "rejected",
+          rateLimitType: "seven_day_overage_included",
+          utilization: 0.75,
+        },
+        probe.names,
+      );
+      expect(update).toEqual({ windows: [{ ...window, usedPercent: 75 }] });
+    },
+  );
 });

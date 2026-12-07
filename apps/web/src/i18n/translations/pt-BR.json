@@ -9661,6 +9661,19 @@
   "6c11f1262e9345cf": "Mostrar a pergunta e as opções",
   "8d81f55316b149aa": "Ocultar a pergunta e as opções",
   "2b5e43938bc6c7cf": "Dispensar a pergunta sem responder",
+  "af27ad6991b980a9": ["Restante de ", ["window"]],
+  "222149e7e6962bd5": [["remaining"], "% restante, com ", ["timeLeft"], "% do período disponível"],
+  "4a4e468183657c1e": [
+    "Limites de ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
   "22fd06b218d9da8a": "Enviando...",
   "90fb00d7799dd2a1": "Enviar",
   "41f80cd5e5ee9ff2": "Próxima",
@@ -17808,6 +17821,9 @@
   "dfabc4c20ab78d41": "Nenhuma licença corresponde a essa pesquisa.",
   "a6f0345697704afa": "Carregando avisos de código aberto…",
   "b52370a0dcac31a2": "Repetir a pré-visualização da animação do painel",
+  "e3cc1ee736e57625": "Mostra no campo de mensagem um indicador do uso restante. O ponteiro mostra o período mais curto e o arco mostra o período seguinte.",
+  "bace7d1a3408ba0f": "Restaurar o indicador de limites para o padrão",
+  "e017c48d572c52ec": "Indicador de limites do plano",
   "1ecf552066a9867c": ["Enviar ", ["signal"]],
   "7048eb1a797cac72": [
     "Enviar ",
@@ -21139,6 +21155,7 @@
   "6aa85bf2d9d5f5e1": "enter return command ctrl várias linhas prompt nova linha editor de mensagens",
   "f4746c09bca05263": "fila enfileirar direcionar turno em execução enviar comportamento padrão editor de mensagens",
   "638e14382e89a758": "subagente chat paralelo thread vinculada clique painel direito painel lateral visualização principal comando ctrl clique do meio",
+  "835bf89ffb2dc1fa": "mensagem uso cota limite assinatura restante redefinir indicador",
   "dc537c6650e2c7b3": "cli instaladas versões mais novas disponíveis codex claude cursor grok fx kiro opencode",
   "e53f6cbec5550e10": "retomar em execução ativo interrompido trabalho reiniciar reboot máquina falha atualização do desktop automaticamente",
   "613eaeb9848690c9": "caffeinate repouso impedir manter acordado energia notebook tampa inibir",
@@ -21973,6 +21990,8 @@
     "% da janela restante"
   ],
   "6977df3fb154ad9c": [["remaining"], "% restante · ", ["timeLeft"], "% da janela restante"],
+  "f6dd752e06214ca0": [["remaining"], "% restante · limite atingido"],
+  "215ba94e81ee20c7": [["remaining"], "% restante · aviso"],
   "b7d2b3e87fd73e81": [["remaining"], "% restante"],
   "8916271b7399914a": ["Redefine ", ["resetsAt"], " · ", ["resetsIn"]],
   "655e5ff47f47156c": ["Redefine ", ["resetsAt"]],
@@ -22054,6 +22073,8 @@
   "40093c0b46900f0d": "Trilha de navegação do uso",
   "5adbe01453656c71": "Período de uso",
   "8751a5e7387b6e20": "Métrica de uso",
+  "934a58cb7e702922": ["Limites de ", ["provider"]],
+  "846510cb9c4d3c5c": "Atualizando limites",
   "5261e23d30fab800": "Atualizar limites",
   "956bbf714c7aa12a": "Atualizar uso",
   "d2da9b34a4ad54f6": "Conecte um ambiente para ver os limites.",
